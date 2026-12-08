@@ -78,7 +78,7 @@ async fn prepare_lessons(state:tauri::State<'_,Arc<Registration>>)->Result<Vec<t
 }
 #[tauri::command]
 fn open_registration_page(app:tauri::AppHandle)->Result<(),String>{
- app.opener().open_url("https://schoolclassscorecheck.web.app/offline-register.html?role=student",None::<&str>)
+ app.opener().open_url("https://thinkgrow.kr/offline-register.html?role=student",None::<&str>)
   .map_err(|_|"could not open registration page".to_string())
 }
 #[tauri::command]

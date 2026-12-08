@@ -58,7 +58,7 @@ fn stop_game(state:tauri::State<'_,Arc<NativeContext>>)->Result<(),String>{state
 fn core_status(state:tauri::State<'_,Arc<NativeContext>>)->Result<CoreStatus,String>{state.status().map_err(|e|e.to_string())}
 #[tauri::command]
 fn open_registration_page(app:tauri::AppHandle)->Result<(),String>{
- app.opener().open_url("https://schoolclassscorecheck.web.app/offline-register.html?role=teacher",None::<&str>)
+ app.opener().open_url("https://thinkgrow.kr/offline-register.html?role=teacher",None::<&str>)
   .map_err(|_|"could not open registration page".to_string())
 }
 #[tauri::command]

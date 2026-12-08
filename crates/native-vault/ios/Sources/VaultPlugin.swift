@@ -80,7 +80,7 @@ private class EnrollmentExchange:NSObject,URLSessionDataDelegate {
         configuration.timeoutIntervalForRequest=20;configuration.timeoutIntervalForResource=25
         let serial=OperationQueue();serial.maxConcurrentOperationCount=1
         session=URLSession(configuration:configuration,delegate:self,delegateQueue:serial)
-        var request=URLRequest(url:URL(string:"https://schoolclassscorecheck.web.app/api/offline/v1/"+path)!)
+        var request=URLRequest(url:URL(string:"https://thinkgrow.kr/api/offline/v1/"+path)!)
         request.httpMethod="POST";request.httpBody=body;request.setValue("application/json",forHTTPHeaderField:"Content-Type")
         session?.dataTask(with:request).resume()
     }
