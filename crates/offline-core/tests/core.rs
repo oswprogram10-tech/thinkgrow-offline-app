@@ -439,7 +439,7 @@ fn prepared_answer(l:&lesson::Lesson)->Answer{Answer{school_id:l.school_id.clone
  let ticket_payload=serde_json::json!({
   "protocol":1,"game_id":"game-a","device_id":"device","subject_id":"actor",
   "credential_epoch":1,"issued_ms":current,"expires_ms":current+1800000,
-  "allowed_origins":["https://game.thinkgrow.kr","wss://game.thinkgrow.kr"]
+  "allowed_origins":["https://play.thinkgrow.kr","wss://play.thinkgrow.kr"]
  });
  let ticket_raw=serde_json::to_string(&ticket_payload).unwrap();
  let ticket_sig=crypto::sign(&f.issuer,"thinkgrow.game-session.v1",ticket_raw.as_bytes());
@@ -451,14 +451,14 @@ fn prepared_answer(l:&lesson::Lesson)->Answer{Answer{school_id:l.school_id.clone
  let client=reqwest::blocking::Client::new();
  let page=client.get(&launch.url).send().unwrap();assert_eq!(page.status(),200);
  let csp=page.headers()["content-security-policy"].to_str().unwrap();
- assert!(csp.contains("connect-src 'self' https://game.thinkgrow.kr wss://game.thinkgrow.kr;"));
+ assert!(csp.contains("connect-src 'self' https://play.thinkgrow.kr wss://play.thinkgrow.kr;"));
  assert!(!csp.contains("https://*.web.app"));
 
  let base=launch.url.rsplit_once('/').unwrap().0;
  let ctx_url=format!("{base}/__host/context");
  let ctx_res:serde_json::Value=client.get(&ctx_url).send().unwrap().json().unwrap();
  assert_eq!(ctx_res["session_token"].as_str().unwrap(),valid_token);
- assert_eq!(ctx_res["allowed_origins"][0].as_str().unwrap(),"https://game.thinkgrow.kr");
+ assert_eq!(ctx_res["allowed_origins"][0].as_str().unwrap(),"https://play.thinkgrow.kr");
  context.stop_game().unwrap();
 }
 

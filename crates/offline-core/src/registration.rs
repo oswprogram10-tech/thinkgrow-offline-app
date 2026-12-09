@@ -23,7 +23,7 @@ impl Registration {
     }
     pub fn with_adapters(base:&Path,app:App,context:Arc<NativeContext>,protector:Arc<dyn OsProtector>,transport:Option<Arc<dyn EnrollmentClient>>)->Result<Self> {
         let p:Policy=serde_json::from_str(include_str!("../../../release/native-policy.json"))?;
-        if p.format!=1 || p.service_origin!="https://schoolclassscorecheck.web.app" {return Err(Error::ServiceNotConfigured)}
+        if p.format!=1 || p.service_origin!="https://thinkgrow.kr" {return Err(Error::ServiceNotConfigured)}
         let trust=Trust{credentials:keys(p.credential_keys)?,classroom_receipts:keys(p.classroom_receipt_keys)?,online_receipts:keys(p.online_receipt_keys)?};
         if p.credential_signing_key_ids.iter().any(|id|!trust.credentials.contains_key(id)) {return Err(Error::ServiceNotConfigured)}
         Ok(Self{base:base.to_path_buf(),vault:Vault::with_protector(base,app,protector),app,context,trust,active_credential_keys:p.credential_signing_key_ids,origin:p.service_origin,enrollment_enabled:p.registration_enabled,transport,online:None,operation:Mutex::new(())})

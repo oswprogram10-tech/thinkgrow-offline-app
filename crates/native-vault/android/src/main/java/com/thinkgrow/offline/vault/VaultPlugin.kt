@@ -71,7 +71,7 @@ class VaultPlugin(private val activity: Activity): Plugin(activity) {
         val request = JSONObject(String(data,Charsets.UTF_8))
         val bound = if(signedRequest) JSONObject(request.getString("payload")) else request
         require(bound.getString("app_id") == activity.packageName)
-        val connection = URL("https://schoolclassscorecheck.web.app/api/offline/v1/" + path).openConnection() as HttpsURLConnection
+        val connection = URL("https://thinkgrow.kr/api/offline/v1/" + path).openConnection() as HttpsURLConnection
         try {
             connection.instanceFollowRedirects = false
             connection.connectTimeout = 8000; connection.readTimeout = 20000
